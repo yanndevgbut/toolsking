@@ -175,6 +175,14 @@ data class Strings(
     val waToggleHint: String,
     val waOff: String,
 
+    val updTitle: String,
+    val updBody: String,
+    val updNow: String,
+    val updLater: String,
+    val updDownloading: String,
+    val updInstall: String,
+    val updFailed: String,
+
     val bannerTagYt: String,
     val bannerYtTitle: String,
     val bannerYtBody: String,
@@ -351,6 +359,14 @@ val StringsId = Strings(
     waToggleHint = "Saat dimatikan, notifikasi WhatsApp tidak dibaca.",
     waOff = "WA Terhapus sedang nonaktif.",
 
+    updTitle = "Pembaruan tersedia",
+    updBody = "Versi %s baru telah dirilis. Perbarui sekarang untuk mendapatkan fitur terbaru.",
+    updNow = "Perbarui",
+    updLater = "Nanti",
+    updDownloading = "Mengunduh pembaruan…",
+    updInstall = "Instal pembaruan",
+    updFailed = "Pembaruan gagal. Coba lagi nanti.",
+
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Unduh video YouTube",
     bannerYtBody = "Video, Shorts, sampai audio M4A, langsung dari tautan.",
@@ -526,6 +542,14 @@ val StringsEn = Strings(
     waToggle = "Enable Deleted WA",
     waToggleHint = "When off, WhatsApp notifications are not read.",
     waOff = "Deleted WA is turned off.",
+
+    updTitle = "Update available",
+    updBody = "Version %s has been released. Update now to get the latest features.",
+    updNow = "Update",
+    updLater = "Later",
+    updDownloading = "Downloading update…",
+    updInstall = "Install update",
+    updFailed = "Update failed. Try again later.",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Save YouTube videos",
