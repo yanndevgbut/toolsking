@@ -182,6 +182,18 @@ data class Strings(
     val updDownloading: String,
     val updInstall: String,
     val updFailed: String,
+    val updCheckNow: String,
+    val updChecking: String,
+    val updLatest: String,
+
+    val donateTitle: String,
+    val donateBody: String,
+    val donateAction: String,
+    val donateLater: String,
+    val donateDontShow: String,
+
+    val contactWa: String,
+    val contactWaValue: String,
 
     val bannerTagYt: String,
     val bannerYtTitle: String,
@@ -366,6 +378,18 @@ val StringsId = Strings(
     updDownloading = "Mengunduh pembaruan…",
     updInstall = "Instal pembaruan",
     updFailed = "Pembaruan gagal. Coba lagi nanti.",
+    updCheckNow = "Periksa pembaruan",
+    updChecking = "Memeriksa…",
+    updLatest = "Sudah versi terbaru.",
+
+    donateTitle = "Dukung Tools King",
+    donateBody = "Tools King gratis tanpa iklan. Kalau aplikasi ini membantu, dukung pengembang lewat Saweria.",
+    donateAction = "Donasi via Saweria",
+    donateLater = "Nanti",
+    donateDontShow = "Jangan tampilkan lagi",
+
+    contactWa = "Kontak WA developer",
+    contactWaValue = "08813458783",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Unduh video YouTube",
@@ -550,6 +574,18 @@ val StringsEn = Strings(
     updDownloading = "Downloading update…",
     updInstall = "Install update",
     updFailed = "Update failed. Try again later.",
+    updCheckNow = "Check for updates",
+    updChecking = "Checking…",
+    updLatest = "Already on the latest version.",
+
+    donateTitle = "Support Tools King",
+    donateBody = "Tools King is free with no ads. If it helps you, support the developer via Saweria.",
+    donateAction = "Donate via Saweria",
+    donateLater = "Later",
+    donateDontShow = "Don't show again",
+
+    contactWa = "Developer WhatsApp",
+    contactWaValue = "08813458783",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Save YouTube videos",

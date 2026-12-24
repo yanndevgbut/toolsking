@@ -22,6 +22,10 @@ class AppSettings(context: Context) {
     var waEnabled by mutableStateOf(readWaEnabled())
         private set
 
+    /** True when the user checked "don't show again" on the donation popup. */
+    var donationDismissed by mutableStateOf(readDonationDismissed())
+        private set
+
     fun applyLang(value: Lang) {
         lang = value
         prefs.edit().putString(KEY_LANG, value.name).apply()
@@ -32,6 +36,11 @@ class AppSettings(context: Context) {
         prefs.edit().putBoolean(KEY_WA_ENABLED, value).apply()
     }
 
+    fun applyDonationDismissed(value: Boolean) {
+        donationDismissed = value
+        prefs.edit().putBoolean(KEY_DONATION_DISMISSED, value).apply()
+    }
+
     private fun readLang(): Lang {
         val raw = prefs.getString(KEY_LANG, null)
         return Lang.entries.firstOrNull { it.name == raw } ?: Lang.ID
@@ -39,9 +48,12 @@ class AppSettings(context: Context) {
 
     private fun readWaEnabled(): Boolean = prefs.getBoolean(KEY_WA_ENABLED, false)
 
+    private fun readDonationDismissed(): Boolean = prefs.getBoolean(KEY_DONATION_DISMISSED, false)
+
     companion object {
         const val KEY_LANG = "lang"
         const val KEY_WA_ENABLED = "wa_enabled"
+        const val KEY_DONATION_DISMISSED = "donation_dismissed"
         const val PREFS_NAME = "toolsking.settings"
 
         /** Read by the notification listener service, which has no AppSettings handle. */

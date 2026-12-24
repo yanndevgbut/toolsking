@@ -1,5 +1,10 @@
 package com.toolsking.id.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -80,26 +87,38 @@ fun SettingRow(
     }
 }
 
-/** Minimal pill switch: gold track when on, muted track when off. */
+/** Minimal pill switch: gold track when on, muted track when off. Animated. */
 @Composable
 fun ToggleSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val track = if (checked) Gold.copy(alpha = 0.85f) else Hairline
-    val knob = if (checked) Ink else TextMuted
+    val track by animateColorAsState(
+        targetValue = if (checked) Gold.copy(alpha = 0.85f) else Hairline,
+        animationSpec = tween(180),
+        label = "toggleTrack"
+    )
+    val knob by animateColorAsState(
+        targetValue = if (checked) Ink else TextMuted,
+        animationSpec = tween(180),
+        label = "toggleKnob"
+    )
+    val offset by animateDpAsState(
+        targetValue = if (checked) 23.dp else 3.dp,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "toggleKnobOffset"
+    )
     Box(
         modifier = modifier
             .size(width = 46.dp, height = 26.dp)
             .clip(RoundedCornerShape(50))
             .background(track)
-            .clickableNoIndication { onCheckedChange(!checked) },
-        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
+            .clickableNoIndication { onCheckedChange(!checked) }
     ) {
         Box(
             modifier = Modifier
-                .padding(horizontal = 3.dp)
+                .offset(x = offset, y = 3.dp)
                 .size(20.dp)
                 .clip(RoundedCornerShape(50))
                 .background(knob)
