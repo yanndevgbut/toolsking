@@ -40,6 +40,7 @@ import com.toolsking.id.ui.theme.Hairline
 import com.toolsking.id.ui.theme.HairlineStrong
 import com.toolsking.id.ui.theme.Ink
 import com.toolsking.id.ui.theme.InkSoft
+import com.toolsking.id.ui.theme.TextMuted
 import com.toolsking.id.ui.theme.TextPrimary
 
 private const val SAWERIA_URL = "https://saweria.co/yannsehat"
@@ -105,21 +106,11 @@ fun CornerMenu(
                     color = Gold,
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
                 )
-                MenuRow(
-                    label = s.menuDonate,
-                    icon = { tint ->
-                        Text(
-                            text = "♥",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = tint
-                        )
-                    },
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SAWERIA_URL))
-                            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-                        runCatching { context.startActivity(intent) }
-                        onDismiss()
-                    }
+                Text(
+                    text = s.menuContactTitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextMuted,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)
                 )
                 MenuRow(
                     label = s.menuContact,
@@ -134,6 +125,28 @@ fun CornerMenu(
                     onClick = {
                         val number = "62" + WA_NUMBER.removePrefix("0")
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$number"))
+                            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                        runCatching { context.startActivity(intent) }
+                        onDismiss()
+                    }
+                )
+                Text(
+                    text = s.menuDonateTitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextMuted,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)
+                )
+                MenuRow(
+                    label = s.menuDonate,
+                    icon = { tint ->
+                        Text(
+                            text = "♥",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = tint
+                        )
+                    },
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SAWERIA_URL))
                             .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
                         runCatching { context.startActivity(intent) }
                         onDismiss()

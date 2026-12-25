@@ -8,6 +8,7 @@ import com.toolsking.id.ui.icons.IconNotes
 import com.toolsking.id.ui.icons.IconPhoto
 import com.toolsking.id.ui.icons.IconCalculator
 import com.toolsking.id.ui.icons.IconTimer
+import com.toolsking.id.ui.icons.IconMic
 import com.toolsking.id.ui.icons.IconTikTok
 import com.toolsking.id.ui.icons.IconUpscale
 import com.toolsking.id.ui.icons.IconWhatsappDeleted
@@ -125,6 +126,16 @@ val ToolCatalog: List<ToolSpec> = listOf(
         keywords = listOf(
             "timer", "hitung mundur", "countdown", "alarm", "waktu", "stopwatch",
             "preset", "offline"
+        )
+    ),
+    ToolSpec(
+        id = "speech",
+        title = { it.speechTitle },
+        subtitle = { it.speechSubtitle },
+        icon = IconMic,
+        keywords = listOf(
+            "speech", "text", "teks", "suara", "voice", "mic", "rekam", "record",
+            "dictate", "transcribe", "offline"
         )
     )
 )

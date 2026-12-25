@@ -1,4 +1,4 @@
-package com.toolsking.id.ui.icons
+﻿package com.toolsking.id.ui.icons
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
@@ -336,5 +336,15 @@ val IconPlus: ImageVector by lazy {
     icon(
         "Plus",
         "M12 5 V19 M5 12 H19"
+    )
+}
+
+/** Microphone, for speech-to-text. */
+val IconMic: ImageVector by lazy {
+    outline(
+        "Mic",
+        "M12 3 A3 3 0 0 1 15 6 L15 11 A3 3 0 0 1 9 11 L9 6 A3 3 0 0 1 12 3 Z " +
+            "M6 11 A6 6 0 0 0 18 11 M12 17 L12 21 M9 21 L15 21",
+        stroke = 1.8f
     )
 }

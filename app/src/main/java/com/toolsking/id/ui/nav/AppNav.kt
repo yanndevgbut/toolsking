@@ -26,6 +26,7 @@ import com.toolsking.id.feature.imageconvert.ImageConvertScreen
 import com.toolsking.id.feature.calculator.CalculatorScreen
 import com.toolsking.id.feature.notes.NotesScreen
 import com.toolsking.id.feature.timer.TimerScreen
+import com.toolsking.id.feature.speech.SpeechScreen
 import com.toolsking.id.feature.instagram.InstagramScreen
 import com.toolsking.id.feature.pdfsplit.PdfSplitScreen
 import com.toolsking.id.feature.tiktok.TikTokScreen
@@ -115,6 +116,7 @@ fun AppRoot(settings: AppSettings) {
                         "notes" -> NotesScreen(onBack = { pop() })
                         "calculator" -> CalculatorScreen(onBack = { pop() })
                         "timer" -> TimerScreen(onBack = { pop() })
+                        "speech" -> SpeechScreen(onBack = { pop() })
                         else -> PdfSplitScreen(onBack = { pop() })
                     }
                 }

@@ -18,6 +18,7 @@ data class Strings(
 
     val share: String,
     val clear: String,
+    val copy: String,
     val change: String,
     val chooseFolder: String,
     val results: String,
@@ -196,8 +197,10 @@ data class Strings(
     val contactWaValue: String,
 
     val menuTitle: String,
-    val menuDonate: String,
+    val menuContactTitle: String,
     val menuContact: String,
+    val menuDonateTitle: String,
+    val menuDonate: String,
 
     val notesTitle: String,
     val notesSubtitle: String,
@@ -235,6 +238,19 @@ data class Strings(
     val timerNotifTitle: String,
     val timerNotifBody: String,
 
+    val speechTitle: String,
+    val speechSubtitle: String,
+    val speechNote: String,
+    val speechNeedMic: String,
+    val speechGrantMic: String,
+    val speechUnavailable: String,
+    val speechListening: String,
+    val speechTapToTalk: String,
+    val speechResult: String,
+    val speechEmpty: String,
+    val speechNoMatch: String,
+    val speechError: String,
+
     val bannerTagYt: String,
     val bannerYtTitle: String,
     val bannerYtBody: String,
@@ -254,6 +270,7 @@ val StringsId = Strings(
 
     share = "Bagikan",
     clear = "Bersihkan",
+    copy = "Salin",
     change = "Ganti",
     chooseFolder = "Pilih folder",
     results = "Hasil",
@@ -432,8 +449,10 @@ val StringsId = Strings(
     contactWaValue = "08813458783",
 
     menuTitle = "Menu",
-    menuDonate = "Donasi via Saweria",
+    menuContactTitle = "KONTAK",
     menuContact = "Kontak WA developer",
+    menuDonateTitle = "DONASI",
+    menuDonate = "Donasi via Saweria",
 
     notesTitle = "Catatan",
     notesSubtitle = "Tulis catatan, atur font dan latar.",
@@ -471,6 +490,19 @@ val StringsId = Strings(
     timerNotifTitle = "Timer selesai",
     timerNotifBody = "Waktunya habis. Cek timer-mu!",
 
+    speechTitle = "Speech to Text",
+    speechSubtitle = "Ubah suara jadi teks, langsung dari mic.",
+    speechNote = "Ketuk mic, bicara, teks muncul otomatis. Bekerja offline kalau perangkat punya model offline.",
+    speechNeedMic = "Izin mic dibutuhkan untuk mengubah suara jadi teks.",
+    speechGrantMic = "Izinkan Mic",
+    speechUnavailable = "Speech recognition tidak tersedia di perangkat ini.",
+    speechListening = "Mendengarkan…",
+    speechTapToTalk = "Ketuk untuk mulai bicara",
+    speechResult = "Hasil",
+    speechEmpty = "Belum ada teks.",
+    speechNoMatch = "Tidak ada suara terdeteksi. Coba lagi.",
+    speechError = "Gagal mengenali suara. Coba lagi.",
+
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Unduh video YouTube",
     bannerYtBody = "Video, Shorts, sampai audio M4A, langsung dari tautan.",
@@ -490,6 +522,7 @@ val StringsEn = Strings(
 
     share = "Share",
     clear = "Clear",
+    copy = "Copy",
     change = "Change",
     chooseFolder = "Choose folder",
     results = "Results",
@@ -668,8 +701,10 @@ val StringsEn = Strings(
     contactWaValue = "08813458783",
 
     menuTitle = "Menu",
-    menuDonate = "Donate via Saweria",
+    menuContactTitle = "CONTACT",
     menuContact = "Developer WhatsApp",
+    menuDonateTitle = "DONATE",
+    menuDonate = "Donate via Saweria",
 
     notesTitle = "Notes",
     notesSubtitle = "Write notes, set font and background.",
@@ -706,6 +741,19 @@ val StringsEn = Strings(
     timerPreset = "Preset",
     timerNotifTitle = "Timer finished",
     timerNotifBody = "Time's up. Check your timer!",
+
+    speechTitle = "Speech to Text",
+    speechSubtitle = "Turn your voice into text, straight from the mic.",
+    speechNote = "Tap the mic, speak, and the text appears automatically. Works offline if your device has the offline model.",
+    speechNeedMic = "Mic permission is needed to turn speech into text.",
+    speechGrantMic = "Allow Mic",
+    speechUnavailable = "Speech recognition is not available on this device.",
+    speechListening = "Listening…",
+    speechTapToTalk = "Tap to start speaking",
+    speechResult = "Result",
+    speechEmpty = "No text yet.",
+    speechNoMatch = "No speech detected. Try again.",
+    speechError = "Failed to recognize speech. Try again.",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Save YouTube videos",
