@@ -202,7 +202,7 @@ fun CalculatorScreen(onBack: () -> Unit) {
         )
 
         ScreenColumn(modifier = Modifier.fillMaxSize()) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.weight(0.6f))
 
             // Display: expression on top, live result beneath.
             Column(
@@ -217,7 +217,7 @@ fun CalculatorScreen(onBack: () -> Unit) {
                     text = expr.ifBlank { "0" },
                     style = MaterialTheme.typography.headlineMedium,
                     color = TextPrimary,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 2
                 )
@@ -226,7 +226,7 @@ fun CalculatorScreen(onBack: () -> Unit) {
                     text = result,
                     style = MaterialTheme.typography.titleLarge,
                     color = Gold,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 1
                 )
@@ -276,6 +276,8 @@ fun CalculatorScreen(onBack: () -> Unit) {
                     )
                 }
             }
+
+            Spacer(Modifier.weight(1f))
         }
     }
 }
