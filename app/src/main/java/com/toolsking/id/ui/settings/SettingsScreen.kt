@@ -1,7 +1,5 @@
 package com.toolsking.id.ui.settings
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,7 +37,6 @@ import com.toolsking.id.ui.icons.IconDownload
 import com.toolsking.id.ui.icons.IconHome
 import com.toolsking.id.ui.icons.IconSearch
 import com.toolsking.id.ui.icons.IconSettings
-import com.toolsking.id.ui.icons.IconWhatsappDeleted
 import com.toolsking.id.ui.nav.LocalOpenSearch
 import com.toolsking.id.ui.theme.TextMuted
 import com.toolsking.id.ui.theme.TextPrimary
@@ -101,21 +98,6 @@ fun SettingsScreen(
                             text = ToolCatalog.size.toString(),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextMuted
-                        )
-                    }
-                    Divider()
-                    SettingRow(label = s.contactWa) {
-                        GhostButton(
-                            text = s.contactWaValue,
-                            icon = IconWhatsappDeleted,
-                            onClick = {
-                                val number = "62" + s.contactWaValue.removePrefix("0")
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://wa.me/$number")
-                                ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-                                runCatching { context.startActivity(intent) }
-                            }
                         )
                     }
                 }

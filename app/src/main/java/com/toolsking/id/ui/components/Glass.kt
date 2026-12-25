@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.toolsking.id.ui.theme.Danger
 import com.toolsking.id.ui.theme.DangerFaint
@@ -223,6 +228,36 @@ fun Hint(text: String) {
         style = MaterialTheme.typography.bodyMedium,
         color = TextDisabled
     )
+}
+
+/**
+ * Plain text field with a placeholder. Used where the app needs full control over
+ * the text style (the note editor swaps font family per note).
+ */
+@Composable
+fun BasicField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    hint: String,
+    textStyle: TextStyle,
+    hintColor: Color,
+    modifier: Modifier = Modifier
+) {
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        textStyle = textStyle,
+        cursorBrush = SolidColor(Gold),
+        modifier = modifier
+    ) { inner ->
+        if (value.text.isEmpty()) {
+            Text(
+                text = hint,
+                style = textStyle.copy(color = hintColor)
+            )
+        }
+        inner()
+    }
 }
 
 /**

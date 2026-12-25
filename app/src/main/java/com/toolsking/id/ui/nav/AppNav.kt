@@ -23,6 +23,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.activity.compose.BackHandler
 import com.toolsking.id.core.prefs.AppSettings
 import com.toolsking.id.feature.imageconvert.ImageConvertScreen
+import com.toolsking.id.feature.calculator.CalculatorScreen
+import com.toolsking.id.feature.notes.NotesScreen
+import com.toolsking.id.feature.timer.TimerScreen
 import com.toolsking.id.feature.instagram.InstagramScreen
 import com.toolsking.id.feature.pdfsplit.PdfSplitScreen
 import com.toolsking.id.feature.tiktok.TikTokScreen
@@ -109,6 +112,9 @@ fun AppRoot(settings: AppSettings) {
                             settings = settings,
                             onBack = { pop() }
                         )
+                        "notes" -> NotesScreen(onBack = { pop() })
+                        "calculator" -> CalculatorScreen(onBack = { pop() })
+                        "timer" -> TimerScreen(onBack = { pop() })
                         else -> PdfSplitScreen(onBack = { pop() })
                     }
                 }

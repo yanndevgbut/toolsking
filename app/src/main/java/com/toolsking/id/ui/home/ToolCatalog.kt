@@ -4,7 +4,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.toolsking.id.ui.i18n.Strings
 import com.toolsking.id.ui.icons.IconDocument
 import com.toolsking.id.ui.icons.IconInstagram
+import com.toolsking.id.ui.icons.IconNotes
 import com.toolsking.id.ui.icons.IconPhoto
+import com.toolsking.id.ui.icons.IconCalculator
+import com.toolsking.id.ui.icons.IconTimer
 import com.toolsking.id.ui.icons.IconTikTok
 import com.toolsking.id.ui.icons.IconUpscale
 import com.toolsking.id.ui.icons.IconWhatsappDeleted
@@ -92,6 +95,36 @@ val ToolCatalog: List<ToolSpec> = listOf(
         keywords = listOf(
             "whatsapp", "wa", "hapus", "deleted", "edit", "diedit", "notifikasi",
             "notification", "chat", "pesan", "message", "offline"
+        )
+    ),
+    ToolSpec(
+        id = "notes",
+        title = { it.notesTitle },
+        subtitle = { it.notesSubtitle },
+        icon = IconNotes,
+        keywords = listOf(
+            "catatan", "note", "notes", "tulis", "write", "memo", "font",
+            "latar", "background", "crud", "offline"
+        )
+    ),
+    ToolSpec(
+        id = "calculator",
+        title = { it.calcTitle },
+        subtitle = { it.calcSubtitle },
+        icon = IconCalculator,
+        keywords = listOf(
+            "kalkulator", "calculator", "hitung", "calc", "persen", "percent",
+            "kurung", "parenthesis", "offline"
+        )
+    ),
+    ToolSpec(
+        id = "timer",
+        title = { it.timerTitle },
+        subtitle = { it.timerSubtitle },
+        icon = IconTimer,
+        keywords = listOf(
+            "timer", "hitung mundur", "countdown", "alarm", "waktu", "stopwatch",
+            "preset", "offline"
         )
     )
 )

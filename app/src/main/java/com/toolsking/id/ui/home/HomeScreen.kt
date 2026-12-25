@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,8 +37,10 @@ import com.toolsking.id.ui.components.PillTab
 import com.toolsking.id.ui.components.clickableNoIndication
 import com.toolsking.id.ui.i18n.LocalStrings
 import com.toolsking.id.ui.icons.IconHome
+import com.toolsking.id.ui.icons.IconMenu
 import com.toolsking.id.ui.icons.IconSearch
 import com.toolsking.id.ui.icons.IconSettings
+import com.toolsking.id.ui.menu.CornerMenu
 import com.toolsking.id.ui.nav.LocalOpenSearch
 import com.toolsking.id.ui.theme.Gold
 import com.toolsking.id.ui.theme.Hairline
@@ -50,6 +56,7 @@ fun HomeScreen(
 ) {
     val s = LocalStrings.current
     val openSearch = LocalOpenSearch.current
+    var menuOpen by remember { mutableStateOf(false) }
 
     val tabs = listOf(
         PillTab(s.tabHome, IconHome),
@@ -69,17 +76,42 @@ fun HomeScreen(
                 .padding(top = 24.dp, bottom = 24.dp)
                 .align(Alignment.Center)
         ) {
-            Text(
-                text = s.appName,
-                style = MaterialTheme.typography.displayLarge,
-                color = TextPrimary
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = s.tagline,
-                style = MaterialTheme.typography.bodyLarge,
-                color = TextMuted
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = s.appName,
+                        style = MaterialTheme.typography.displayLarge,
+                        color = TextPrimary
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = s.tagline,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextMuted
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                // Hamburger: donate + developer contact.
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(InkSoft)
+                        .border(1.dp, HairlineStrong, RoundedCornerShape(12.dp))
+                        .clickableNoIndication { menuOpen = !menuOpen },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        IconMenu,
+                        contentDescription = null,
+                        tint = TextPrimary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
 
             Spacer(Modifier.height(20.dp))
 
@@ -111,6 +143,11 @@ fun HomeScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 20.dp)
+        )
+
+        CornerMenu(
+            expanded = menuOpen,
+            onDismiss = { menuOpen = false }
         )
     }
 }

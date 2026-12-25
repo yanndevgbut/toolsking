@@ -234,3 +234,106 @@ val IconWhatsappDeleted: ImageVector by lazy {
         )
     }.build()
 }
+
+/** Note page with folded corner and a couple of text lines. */
+val IconNotes: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Notes",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        addPath(
+            pathData = addPathNodes(
+                "M14 3 H6 C4.9 3 4 3.9 4 5 V19 C4 20.1 4.9 21 6 21 H18 " +
+                    "C19.1 21 20 20.1 20 19 V9 Z M14 3 V9 H20"
+            ),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+        addPath(
+            pathData = addPathNodes("M8 13 H16 M8 16.5 H13"),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+    }.build()
+}
+
+/** Calculator: body, screen and a grid of keys. */
+val IconCalculator: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Calculator",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        addPath(
+            pathData = addPathNodes(
+                "M6 3 H18 A1.5 1.5 0 0 1 19.5 4.5 V19.5 A1.5 1.5 0 0 1 18 21 H6 " +
+                    "A1.5 1.5 0 0 1 4.5 19.5 V4.5 A1.5 1.5 0 0 1 6 3 Z"
+            ),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+        addPath(
+            pathData = addPathNodes("M7.5 6.5 H16.5 V9.5 H7.5 Z"),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.6f
+        )
+        addPath(
+            pathData = addPathNodes(
+                "M8 13 H8.01 M12 13 H12.01 M16 13 H16.01 " +
+                    "M8 16.5 H8.01 M12 16.5 H12.01 M16 16.5 H16.01"
+            ),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 2.4f
+        )
+    }.build()
+}
+
+/** Timer: circle with a top button and a hand. */
+val IconTimer: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Timer",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        addPath(
+            pathData = addPathNodes("M12 8 V13 L15 15"),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+        addPath(
+            pathData = addPathNodes(
+                "M12 21 A8 8 0 1 1 12 5 A8 8 0 0 1 12 21 Z"
+            ),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+        addPath(
+            pathData = addPathNodes("M9.5 2.5 H14.5"),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.8f
+        )
+    }.build()
+}
+
+/** Hamburger: three lines, used for the corner menu. */
+val IconMenu: ImageVector by lazy {
+    icon(
+        "Menu",
+        "M4 6 H20 M4 12 H20 M4 18 H20"
+    )
+}
+
+/** Plus, for the new-note action. */
+val IconPlus: ImageVector by lazy {
+    icon(
+        "Plus",
+        "M12 5 V19 M5 12 H19"
+    )
+}

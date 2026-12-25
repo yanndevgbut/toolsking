@@ -3,6 +3,7 @@ package com.toolsking.id
 import android.app.Application
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.toolsking.id.core.prefs.AppSettings
+import com.toolsking.id.feature.notes.NoteStore
 import com.toolsking.id.feature.wa.WaStore
 
 class ToolsKingApp : Application() {
@@ -17,5 +18,7 @@ class ToolsKingApp : Application() {
         PDFBoxResourceLoader.init(this)
         // Loads previously captured WhatsApp notifications from disk.
         WaStore.init(this)
+        // Loads saved notes from disk.
+        NoteStore.init(this)
     }
 }
