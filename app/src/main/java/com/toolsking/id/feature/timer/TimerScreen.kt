@@ -103,7 +103,7 @@ fun TimerScreen(onBack: () -> Unit) {
                 remaining = 0
                 running = false
                 done = true
-                notifyTimerDone(context, s.timerNotifTitle, s.timerNotifBody)
+                cancelTimerNotification(context)
                 runCatching {
                     val tone = ToneGenerator(AudioManager.STREAM_ALARM, 100)
                     tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 2500)
@@ -116,12 +116,17 @@ fun TimerScreen(onBack: () -> Unit) {
                 }
             } else {
                 remaining -= 1000
+                // Live countdown in the notification shade while the timer runs.
+                notifyTimerRunning(context, s.timerTitle, format(remaining))
             }
         }
     }
 
     DisposableEffect(Unit) {
-        onDispose { running = false }
+        onDispose {
+            running = false
+            cancelTimerNotification(context)
+        }
     }
 
     fun startFromInput() {
@@ -267,6 +272,7 @@ fun TimerScreen(onBack: () -> Unit) {
                             running = false
                             remaining = 0
                             done = false
+                            cancelTimerNotification(context)
                         },
                         modifier = Modifier.weight(1f)
                     )
