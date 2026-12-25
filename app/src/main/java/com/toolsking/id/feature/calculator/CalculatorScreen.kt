@@ -217,7 +217,7 @@ fun CalculatorScreen(onBack: () -> Unit) {
                     text = expr.ifBlank { "0" },
                     style = MaterialTheme.typography.headlineMedium,
                     color = TextPrimary,
-                    textAlign = TextAlign.End,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 2
                 )
@@ -226,7 +226,7 @@ fun CalculatorScreen(onBack: () -> Unit) {
                     text = result,
                     style = MaterialTheme.typography.titleLarge,
                     color = Gold,
-                    textAlign = TextAlign.End,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 1
                 )

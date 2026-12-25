@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -80,6 +81,20 @@ fun TimerScreen(onBack: () -> Unit) {
     var running by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(false) }
 
+    // POST_NOTIFICATIONS is a runtime permission on 33+; ask once when the
+    // timer screen is first opened so the done-notification can show.
+    val view = LocalView.current
+    LaunchedEffect(Unit) {
+        val activity = view.context as? android.app.Activity
+        if (activity != null &&
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                activity, android.Manifest.permission.POST_NOTIFICATIONS
+            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            requestNotifPermission(activity)
+        }
+    }
+
     // Ticks once per second while running; stops at zero and fires the alarm.
     LaunchedEffect(running) {
         while (running) {
@@ -88,6 +103,7 @@ fun TimerScreen(onBack: () -> Unit) {
                 remaining = 0
                 running = false
                 done = true
+                notifyTimerDone(context, s.timerNotifTitle, s.timerNotifBody)
                 runCatching {
                     val tone = ToneGenerator(AudioManager.STREAM_ALARM, 100)
                     tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 2500)

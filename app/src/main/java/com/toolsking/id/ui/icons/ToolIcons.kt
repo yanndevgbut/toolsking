@@ -324,9 +324,10 @@ val IconTimer: ImageVector by lazy {
 
 /** Hamburger: three lines, used for the corner menu. */
 val IconMenu: ImageVector by lazy {
-    icon(
+    outline(
         "Menu",
-        "M4 6 H20 M4 12 H20 M4 18 H20"
+        "M4 6 H20 M4 12 H20 M4 18 H20",
+        stroke = 2.2f
     )
 }
 

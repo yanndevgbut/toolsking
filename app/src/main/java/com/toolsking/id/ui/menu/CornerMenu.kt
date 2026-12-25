@@ -6,21 +6,22 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import com.toolsking.id.ui.icons.IconWhatsappDeleted
 import com.toolsking.id.ui.theme.Gold
 import com.toolsking.id.ui.theme.Hairline
 import com.toolsking.id.ui.theme.HairlineStrong
+import com.toolsking.id.ui.theme.Ink
 import com.toolsking.id.ui.theme.InkSoft
 import com.toolsking.id.ui.theme.TextPrimary
 
@@ -44,8 +46,8 @@ private const val SAWERIA_URL = "https://saweria.co/yannsehat"
 private const val WA_NUMBER = "08813458783"
 
 /**
- * Corner hamburger menu. Two entries: donate (Saweria) and developer WhatsApp.
- * Both leave the app through an ACTION_VIEW intent.
+ * Corner hamburger menu as a right-side drawer. Slides in from the right edge
+ * with a fade scrim behind it; both entries leave the app via ACTION_VIEW.
  */
 @Composable
 fun CornerMenu(
@@ -55,57 +57,89 @@ fun CornerMenu(
     val s = LocalStrings.current
     val context = LocalContext.current
 
-    if (!expanded) return
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .clickableNoIndication(onDismiss)
+    AnimatedVisibility(
+        visible = expanded,
+        enter = fadeIn(animationSpec = tween(180)),
+        exit = fadeOut(animationSpec = tween(180))
     ) {
-        Column(
+        Box(
             modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 6.dp, end = 20.dp)
-                .widthIn(min = 220.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(InkSoft)
-                .border(1.dp, HairlineStrong, RoundedCornerShape(16.dp))
-                .padding(vertical = 6.dp)
+                .fillMaxSize()
+                .background(Ink.copy(alpha = 0.6f))
+                .clickableNoIndication(onDismiss)
+        )
+    }
+
+    AnimatedVisibility(
+        visible = expanded,
+        modifier = Modifier.fillMaxSize(),
+        enter = slideInHorizontally(
+            animationSpec = tween(260),
+            initialOffsetX = { it }
+        ) + fadeIn(animationSpec = tween(260)),
+        exit = slideOutHorizontally(
+            animationSpec = tween(220),
+            targetOffsetX = { it }
+        ) + fadeOut(animationSpec = tween(220))
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickableNoIndication(onDismiss)
         ) {
-            MenuRow(
-                label = s.menuDonate,
-                icon = { tint ->
-                    Text(
-                        text = "♥",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = tint
-                    )
-                },
-                onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SAWERIA_URL))
-                        .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-                    runCatching { context.startActivity(intent) }
-                    onDismiss()
-                }
-            )
-            MenuRow(
-                label = s.menuContact,
-                icon = { tint ->
-                    Icon(
-                        IconWhatsappDeleted,
-                        contentDescription = null,
-                        tint = tint,
-                        modifier = Modifier.size(18.dp)
-                    )
-                },
-                onClick = {
-                    val number = "62" + WA_NUMBER.removePrefix("0")
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$number"))
-                        .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-                    runCatching { context.startActivity(intent) }
-                    onDismiss()
-                }
-            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxHeight()
+                    .fillMaxWidth(0.72f)
+                    .statusBarsPadding()
+                    .padding(vertical = 12.dp)
+                    .clip(RoundedCornerShape(topStart = 22.dp, bottomStart = 22.dp))
+                    .background(InkSoft)
+                    .border(1.dp, HairlineStrong, RoundedCornerShape(topStart = 22.dp, bottomStart = 22.dp))
+                    .padding(vertical = 10.dp)
+            ) {
+                Text(
+                    text = s.menuTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Gold,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+                )
+                MenuRow(
+                    label = s.menuDonate,
+                    icon = { tint ->
+                        Text(
+                            text = "♥",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = tint
+                        )
+                    },
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(SAWERIA_URL))
+                            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                        runCatching { context.startActivity(intent) }
+                        onDismiss()
+                    }
+                )
+                MenuRow(
+                    label = s.menuContact,
+                    icon = { tint ->
+                        Icon(
+                            IconWhatsappDeleted,
+                            contentDescription = null,
+                            tint = tint,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    },
+                    onClick = {
+                        val number = "62" + WA_NUMBER.removePrefix("0")
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$number"))
+                            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                        runCatching { context.startActivity(intent) }
+                        onDismiss()
+                    }
+                )
+            }
         }
     }
 }
@@ -120,11 +154,11 @@ private fun MenuRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickableNoIndication(onClick)
-            .padding(horizontal = 14.dp, vertical = 13.dp),
+            .padding(horizontal = 18.dp, vertical = 15.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         icon(Gold)
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(12.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,

@@ -232,6 +232,8 @@ data class Strings(
     val timerMinutes: String,
     val timerSeconds: String,
     val timerPreset: String,
+    val timerNotifTitle: String,
+    val timerNotifBody: String,
 
     val bannerTagYt: String,
     val bannerYtTitle: String,
@@ -466,6 +468,8 @@ val StringsId = Strings(
     timerMinutes = "Menit",
     timerSeconds = "Detik",
     timerPreset = "Preset",
+    timerNotifTitle = "Timer selesai",
+    timerNotifBody = "Waktunya habis. Cek timer-mu!",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Unduh video YouTube",
@@ -700,6 +704,8 @@ val StringsEn = Strings(
     timerMinutes = "Minutes",
     timerSeconds = "Seconds",
     timerPreset = "Preset",
+    timerNotifTitle = "Timer finished",
+    timerNotifBody = "Time's up. Check your timer!",
 
     bannerTagYt = "YouTube · Online",
     bannerYtTitle = "Save YouTube videos",
