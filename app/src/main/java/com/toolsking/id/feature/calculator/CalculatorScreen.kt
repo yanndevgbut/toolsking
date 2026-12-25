@@ -271,8 +271,8 @@ fun CalculatorScreen(onBack: () -> Unit) {
                         onClick = { press("=") },
                         primary = true,
                         modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(6f)
+                            .fillMaxWidth()
+                            .height(52.dp)
                     )
                 }
             }
@@ -300,7 +300,7 @@ private fun CalcKey(
     }
     Box(
         modifier = modifier
-            .aspectRatio(2.6f)
+            .height(52.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(bg)
             .border(
