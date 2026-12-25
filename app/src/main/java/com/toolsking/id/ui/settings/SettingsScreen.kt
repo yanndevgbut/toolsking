@@ -32,7 +32,6 @@ import com.toolsking.id.ui.components.PillTab
 import com.toolsking.id.ui.components.SectionLabel
 import com.toolsking.id.ui.components.SettingRow
 import com.toolsking.id.ui.components.VSpace
-import com.toolsking.id.ui.components.clickableNoIndication
 import com.toolsking.id.ui.i18n.Lang
 import com.toolsking.id.ui.i18n.LocalStrings
 import com.toolsking.id.ui.home.ToolCatalog
@@ -40,8 +39,8 @@ import com.toolsking.id.ui.icons.IconDownload
 import com.toolsking.id.ui.icons.IconHome
 import com.toolsking.id.ui.icons.IconSearch
 import com.toolsking.id.ui.icons.IconSettings
+import com.toolsking.id.ui.icons.IconWhatsappDeleted
 import com.toolsking.id.ui.nav.LocalOpenSearch
-import com.toolsking.id.ui.theme.Gold
 import com.toolsking.id.ui.theme.TextMuted
 import com.toolsking.id.ui.theme.TextPrimary
 import com.toolsking.id.ui.update.UpdateController
@@ -106,11 +105,10 @@ fun SettingsScreen(
                     }
                     Divider()
                     SettingRow(label = s.contactWa) {
-                        Text(
+                        GhostButton(
                             text = s.contactWaValue,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Gold,
-                            modifier = Modifier.clickableNoIndication {
+                            icon = IconWhatsappDeleted,
+                            onClick = {
                                 val number = "62" + s.contactWaValue.removePrefix("0")
                                 val intent = Intent(
                                     Intent.ACTION_VIEW,
