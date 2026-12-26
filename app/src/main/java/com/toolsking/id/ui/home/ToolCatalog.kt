@@ -12,7 +12,6 @@ import com.toolsking.id.ui.icons.IconMic
 import com.toolsking.id.ui.icons.IconTikTok
 import com.toolsking.id.ui.icons.IconUpscale
 import com.toolsking.id.ui.icons.IconWhatsappDeleted
-import com.toolsking.id.ui.icons.IconYoutube
 
 /** One tool = one entry. Adding a tool means adding an entry and a feature package. */
 data class ToolSpec(
@@ -75,17 +74,6 @@ val ToolCatalog: List<ToolSpec> = listOf(
         keywords = listOf(
             "hd", "upscale", "perbesar", "enlarge", "resize", "kualitas",
             "quality", "lanczos", "2x", "4x", "offline", "foto", "photo"
-        )
-    ),
-    ToolSpec(
-        id = "youtube",
-        title = { it.ytTitle },
-        subtitle = { it.ytSubtitle },
-        icon = IconYoutube,
-        online = true,
-        keywords = listOf(
-            "youtube", "yt", "download", "downloader", "unduh", "video", "shorts",
-            "audio", "m4a", "mp3", "online", "musik", "music"
         )
     ),
     ToolSpec(

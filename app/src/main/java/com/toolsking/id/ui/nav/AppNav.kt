@@ -32,7 +32,6 @@ import com.toolsking.id.feature.pdfsplit.PdfSplitScreen
 import com.toolsking.id.feature.tiktok.TikTokScreen
 import com.toolsking.id.feature.upscale.UpscaleScreen
 import com.toolsking.id.feature.wa.WaScreen
-import com.toolsking.id.feature.youtube.YouTubeScreen
 import com.toolsking.id.ui.home.HomeScreen
 import com.toolsking.id.ui.search.SearchOverlay
 import com.toolsking.id.ui.settings.SettingsScreen
@@ -108,7 +107,6 @@ fun AppRoot(settings: AppSettings) {
                         "tiktok" -> TikTokScreen(onBack = { pop() })
                         "instagram" -> InstagramScreen(onBack = { pop() })
                         "upscale" -> UpscaleScreen(onBack = { pop() })
-                        "youtube" -> YouTubeScreen(onBack = { pop() })
                         "wa_deleted" -> WaScreen(
                             settings = settings,
                             onBack = { pop() }

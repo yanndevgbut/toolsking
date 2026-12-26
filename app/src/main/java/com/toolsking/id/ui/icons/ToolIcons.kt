@@ -186,29 +186,6 @@ val IconUpscale: ImageVector by lazy {
     )
 }
 
-val IconYoutube: ImageVector by lazy {
-    ImageVector.Builder(
-        name = "Youtube",
-        defaultWidth = 24.dp,
-        defaultHeight = 24.dp,
-        viewportWidth = 24f,
-        viewportHeight = 24f
-    ).apply {
-        addPath(
-            pathData = addPathNodes(
-                "M6 5 H18 A3 3 0 0 1 21 8 V16 A3 3 0 0 1 18 19 H6 " +
-                    "A3 3 0 0 1 3 16 V8 A3 3 0 0 1 6 5 Z"
-            ),
-            stroke = SolidColor(Color.White),
-            strokeLineWidth = 1.8f
-        )
-        addPath(
-            pathData = addPathNodes("M10 8.8 L16 12 L10 15.2 Z"),
-            fill = SolidColor(Color.White)
-        )
-    }.build()
-}
-
 /** Chat bubble with an X: a message that was deleted or edited. */
 val IconWhatsappDeleted: ImageVector by lazy {
     ImageVector.Builder(

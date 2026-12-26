@@ -42,7 +42,6 @@ import com.toolsking.id.ui.icons.IconShield
 import com.toolsking.id.ui.icons.IconTikTok
 import com.toolsking.id.ui.icons.IconUpscale
 import com.toolsking.id.ui.icons.IconWhatsappDeleted
-import com.toolsking.id.ui.icons.IconYoutube
 import com.toolsking.id.ui.theme.Gold
 import com.toolsking.id.ui.theme.Hairline
 import com.toolsking.id.ui.theme.Ink
@@ -76,7 +75,6 @@ fun HomeBanner(onOpenTool: (String) -> Unit, modifier: Modifier = Modifier) {
         Slide(s.bannerTagTiktok, s.bannerTiktokTitle, s.bannerTiktokBody, IconTikTok, Gold, "tiktok"),
         Slide(s.bannerTagIg, s.bannerIgTitle, s.bannerIgBody, IconInstagram, Gold, "instagram"),
         Slide(s.bannerTagHd, s.bannerHdTitle, s.bannerHdBody, IconUpscale, Success, "upscale"),
-        Slide(s.bannerTagYt, s.bannerYtTitle, s.bannerYtBody, IconYoutube, Gold, "youtube"),
         Slide(s.bannerTagWa, s.bannerWaTitle, s.bannerWaBody, IconWhatsappDeleted, Success, "wa_deleted")
     )
 
